@@ -32,6 +32,7 @@ public final class ConfigManager {
      else if(st instanceof SliderSetting sl)sl.set(e.getAsDouble());
      else if(st instanceof ColorSetting co)co.set(e.getAsInt());
      else if(st instanceof ModeSetting mo)mo.set(e.getAsString());
+     else if(st instanceof StringSetting ss)ss.set(e.getAsString());
     }
    }
    if(source.equals(LEGACY)&&!Files.exists(FILE))save();
