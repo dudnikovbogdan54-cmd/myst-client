@@ -41,7 +41,7 @@ public final class MystClient implements ClientModInitializer {
                 int buttonX = Math.max(4, scaledWidth - buttonWidth - 8);
 
                 ButtonWidget button = ButtonWidget.builder(
-                    Text.literal("Myst Visuals"),
+                    Text.literal("Alox Visuals"),
                     widget -> client.setScreen(new ClickGuiScreen())
                 ).dimensions(buttonX, 8, buttonWidth, buttonHeight).build();
 
@@ -50,8 +50,15 @@ public final class MystClient implements ClientModInitializer {
         });
 
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) ->
-            dispatcher.register(ClientCommandManager.literal("mystgui").executes(context -> {
+            dispatcher.register(ClientCommandManager.literal("aloxgui").executes(context -> {
                 // Wait past the chat screen's close tick before replacing it.
+                guiOpenTicks = 2;
+                return 1;
+            }))
+        );
+        // Backwards-compatible command alias for existing user scripts.
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) ->
+            dispatcher.register(ClientCommandManager.literal("mystgui").executes(context -> {
                 guiOpenTicks = 2;
                 return 1;
             }))

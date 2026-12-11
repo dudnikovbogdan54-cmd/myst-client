@@ -31,7 +31,8 @@ import java.util.Locale;
 /** Persistent 3D waypoints with a depth-aware screen-space label renderer. */
 public final class Waypoints {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("mystclient_waypoints.json");
+    private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("aloxvisuals_waypoints.json");
+    private static final Path LEGACY_FILE = FabricLoader.getInstance().getConfigDir().resolve("mystclient_waypoints.json");
     private static final List<Waypoint> POINTS = new ArrayList<>();
     private static boolean initialized; private static boolean enabled = true;
     public static void setEnabled(boolean value) { enabled = value; }
@@ -108,8 +109,9 @@ public final class Waypoints {
     }
 
     private static void load() {
-        if (!Files.isRegularFile(FILE)) return;
-        try (var reader = Files.newBufferedReader(FILE)) {
+        Path source = Files.isRegularFile(FILE) ? FILE : LEGACY_FILE;
+        if (!Files.isRegularFile(source)) return;
+        try (var reader = Files.newBufferedReader(source)) {
             Waypoint[] loaded = GSON.fromJson(reader, Waypoint[].class);
             POINTS.clear();
             if (loaded != null) for (Waypoint point : loaded) {
@@ -119,8 +121,9 @@ public final class Waypoints {
                     POINTS.add(point);
                 }
             }
+            if (source.equals(LEGACY_FILE) && !Files.exists(FILE)) save();
         } catch (IOException | JsonParseException exception) {
-            System.err.println("[Myst Visuals] Не удалось загрузить метки: " + exception.getMessage());
+            System.err.println("[Alox Visuals] Не удалось загрузить метки: " + exception.getMessage());
         }
     }
 
