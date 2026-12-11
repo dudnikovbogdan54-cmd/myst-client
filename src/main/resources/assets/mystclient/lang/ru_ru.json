@@ -1,8 +1,8 @@
 {
-  "modmenu.nameTranslation.mystclient": "Myst Visuals",
-  "modmenu.summaryTranslation.mystclient": "Фиолетовый интерфейс и клиентские визуальные настройки.",
-  "modmenu.descriptionTranslation.mystclient": "Myst Visuals — клиентский мод с фиолетовым интерфейсом, разделами HUD, Visuals, Marks, Utilities, Streamer и Configs. Streamer Mode локально заменяет отображаемые ники в TAB только на этом клиенте. Остальные визуальные модули будут подключаться по мере реализации.",
-  "key.mystclient.menu": "Открыть меню Myst Visuals",
-  "key.mystclient.zoom": "Приближение Myst Visuals",
-  "key.mystclient.waypoint": "Сохранить точку Myst Visuals"
+  "modmenu.nameTranslation.mystclient": "Alox Visuals",
+  "modmenu.summaryTranslation.mystclient": "Минималистичный визуальный клиент с фиолетово-синими акцентами.",
+  "modmenu.descriptionTranslation.mystclient": "Alox Visuals — клиентский визуальный мод с интерфейсом для сенсорных экранов, HUD, эффектами, метками, утилитами и локальным режимом стримера. Старый технический идентификатор сохранён для совместимости.",
+  "key.mystclient.menu": "Открыть меню Alox Visuals",
+  "key.mystclient.zoom": "Приближение Alox Visuals",
+  "key.mystclient.waypoint": "Сохранить точку Alox Visuals"
 }

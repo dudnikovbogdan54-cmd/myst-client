@@ -38,13 +38,13 @@ tasks.withType(JavaCompile).configureEach {
     options.release = 21
 }
 
-sourceSets.main.resources.srcDir(layout.buildDirectory.dir('generated/mystResources'))
+sourceSets.main.resources.srcDir(layout.buildDirectory.dir('generated/aloxResources'))
 
-tasks.register('generateMystTextures') {
+tasks.register('generateAloxTextures') {
     outputs.dir(layout.buildDirectory.dir('generated/mystResources'))
     doLast {
         def root = layout.buildDirectory.dir('generated/mystResources').get().asFile
-        def target = new File(root, 'assets/mystclient/textures/gui/myst_background.png')
+        def target = new File(root, 'assets/mystclient/textures/gui/alox_background.png')
         target.parentFile.mkdirs()
         // Smooth procedural gradient: visually rich but highly PNG-compressible.
         int size = 1024

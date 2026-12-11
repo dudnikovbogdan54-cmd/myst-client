@@ -21,7 +21,7 @@ public final class HudManager {
   if(mc.player==null||mc.world==null||mc.options.hudHidden)return;
   if(ModuleManager.enabled("Watermark")){
    int[] p=pos("watermark",8,8);
-   String s="MYST VISUALS  •  "+mc.player.getName().getString()+"  •  "+mc.getCurrentFps()+" FPS  •  "+ping(mc)+" ms";
+   String s="ALOX VISUALS  •  "+mc.player.getName().getString()+"  •  "+mc.getCurrentFps()+" FPS  •  "+ping(mc)+" ms";
    int w=mc.textRenderer.getWidth(s)+18;
    Render2D.drawShadow(c,p[0],p[1],w,22,11,0x99000000,4,4);
    Render2D.drawRoundedRect(c,p[0],p[1],w,22,11,0xEB111217);

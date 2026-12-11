@@ -1,15 +1,15 @@
-name: Build Myst Visuals
+name: Build Alox Visuals
 
 permissions:
   contents: write
 
 concurrency:
-  group: myst-visuals-${{ github.ref }}
+  group: alox-visuals-${{ github.ref }}
   cancel-in-progress: true
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, 'codex/**' ]
   workflow_dispatch:
 
 jobs:
@@ -52,7 +52,7 @@ jobs:
 
       - name: Verify JAR contents
         run: |
-          JAR="$(find build/libs -maxdepth 1 -type f -name 'Myst-Visuals-*.jar' ! -name '*sources*' ! -name '*dev*' | head -n 1)"
+          JAR="$(find build/libs -maxdepth 1 -type f -name 'Alox-Visuals-*.jar' ! -name '*sources*' ! -name '*dev*' | head -n 1)"
           test -n "$JAR"
           test -f "$JAR"
           jar tf "$JAR" | grep -q 'fabric.mod.json'
