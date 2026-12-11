@@ -68,5 +68,5 @@ tasks.register('generateAloxTextures') {
 }
 
 tasks.named('processResources') {
-    dependsOn tasks.named('generateMystTextures')
+    dependsOn tasks.named('generateAloxTextures')
 }
