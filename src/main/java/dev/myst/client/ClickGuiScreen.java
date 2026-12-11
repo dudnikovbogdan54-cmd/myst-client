@@ -23,6 +23,7 @@ public final class ClickGuiScreen extends Screen {
  private int x,y,w,h,contentBottom;
  private Control dragging;
  private SafeTextField searchField;
+ private SafeTextField nameProtectField;
  private String searchQuery="";
  private int sidebarWidth=146;
  private boolean scrollDragging;
@@ -33,7 +34,7 @@ public final class ClickGuiScreen extends Screen {
  private static final int BG=0xF00D101A,CARD=0xFF171D2B,WHITE=0xFFF4F6FF,MUTED=0xFF929BB2,ACCENT=0xFF9B78FF,ACCENT_BLUE=0xFF579BFF;
  private record Control(Setting<?> setting,String kind,int x,int y,int w,int h){}
  public ClickGuiScreen(){super(Text.literal("Alox Visuals"));}
- @Override protected void init(){w=Math.min(620,Math.max(260,width-16));h=Math.min(390,Math.max(220,height-16));x=(width-w)/2;y=(height-h)/2;sidebarWidth=width<520?108:146;searchField=new SafeTextField(textRenderer,0,0,Math.max(72,w-sidebarWidth-34),22,Text.literal("Search modules"));searchField.setMaxLength(48);searchField.setPlaceholder(Text.literal("Поиск модулей..."));searchField.setText(searchQuery);searchField.setDrawsBackground(false);searchField.setTextShadow(false);searchField.setChangedListener(value->{searchQuery=value;scroll=0;smooth=0;});addDrawableChild(searchField);positionSearchField();}
+ @Override protected void init(){w=Math.min(620,Math.max(260,width-16));h=Math.min(390,Math.max(220,height-16));x=(width-w)/2;y=(height-h)/2;sidebarWidth=width<520?108:146;searchField=new SafeTextField(textRenderer,0,0,Math.max(72,w-sidebarWidth-34),22,Text.literal("Search modules"));searchField.setMaxLength(48);searchField.setPlaceholder(Text.literal("Поиск модулей..."));searchField.setText(searchQuery);searchField.setDrawsBackground(false);searchField.setTextShadow(false);searchField.setChangedListener(value->{searchQuery=value;scroll=0;smooth=0;});addDrawableChild(searchField);nameProtectField=new SafeTextField(textRenderer,0,0,120,20,Text.literal("Alox Visuals"));nameProtectField.setMaxLength(48);nameProtectField.setPlaceholder(Text.literal("Alox Visuals"));nameProtectField.setDrawsBackground(true);nameProtectField.setVisible(false);nameProtectField.setChangedListener(value->{Module m=ModuleManager.find("NameProtect");if(m!=null)for(Setting<?> st:m.settings())if(st instanceof StringSetting ss){ss.set(value);ConfigManager.save();}});addDrawableChild(nameProtectField);positionSearchField();}
  @Override protected void setInitialFocus(){setFocused(null);}
  private void positionSearchField(){if(searchField!=null){searchField.setX(x+sidebarWidth);searchField.setY(y+39);searchField.setWidth(Math.max(72,w-sidebarWidth-34));}}
  @Override public void render(DrawContext c,int mx,int my,float dt){
@@ -54,10 +55,10 @@ public final class ClickGuiScreen extends Screen {
   Render2D.drawRoundedOutline(c,left,y+38,contentWidth,23,8,1,0xFF35415B);
   c.drawText(textRenderer,tab.label().toUpperCase(Locale.ROOT),left,y+25,WHITE,false);
   c.enableScissor(left,top,x+w-16,bottom);
-  controls.clear();
+  controls.clear();if(nameProtectField!=null)nameProtectField.setVisible(false);
   int yy=top+4-(int)smooth;
   for(Module m:ModuleManager.all())if(m.category()==tab&&matchesSearch(m)){
-   int settingsHeight=0;for(Setting<?> s:m.settings())settingsHeight+=s instanceof ColorSetting?58:s instanceof SliderSetting?38:28;
+   int settingsHeight=0;for(Setting<?> s:m.settings())settingsHeight+=s instanceof ColorSetting?58:s instanceof SliderSetting?38:s instanceof StringSetting?36:28;
    int ch=47+settingsHeight;
    Render2D.drawRoundedRect(c,left,yy,contentWidth,ch,10,CARD);
    c.drawText(textRenderer,m.name(),left+13,yy+9,WHITE,false);
@@ -77,6 +78,9 @@ public final class ClickGuiScreen extends Screen {
      Render2D.drawRoundedRect(c,contentRight-18-tw-20,row,tw+18,21,7,0xFF302B3B);
      c.drawText(textRenderer,val,contentRight-9-tw,row+6,ACCENT,false);
      controls.add(new Control(setting,"mode",left+10,row,contentWidth-23,22));row+=28;
+    }else if(setting instanceof StringSetting string){
+     c.drawText(textRenderer,setting.name(),left+13,row+2,WHITE,false);
+     nameProtectField.setVisible(true);nameProtectField.setX(left+13);nameProtectField.setY(row+15);nameProtectField.setWidth(Math.max(80,contentWidth-40));if(!nameProtectField.isFocused()&&!nameProtectField.getText().equals(string.get()))nameProtectField.setText(string.get());row+=36;
     }else if(setting instanceof SliderSetting slider){
      c.drawText(textRenderer,setting.name(),left+13,row+2,WHITE,false);
      String val=String.format(Locale.ROOT,"%.2f",slider.get());c.drawText(textRenderer,val,contentRight-18-textRenderer.getWidth(val),row+2,0xFFD6D0E2,false);
@@ -142,7 +146,7 @@ public final class ClickGuiScreen extends Screen {
    Category[] tabs={Category.VISUALS,Category.WORLD,Category.HUD,Category.MARKS,Category.SETTINGS};
    for(int i=0;i<tabs.length;i++)if(mx>=x+10&&mx<=x+sidebarWidth-10&&my>=y+64+i*38&&my<=y+95+i*38){tab=tabs[i];scroll=0;smooth=0;return true;}
    int yy=y+70-(int)smooth;
-   for(Module m:ModuleManager.all())if(m.category()==tab&&matchesSearch(m)){int sh=0;for(Setting<?> s:m.settings())sh+=s instanceof ColorSetting?58:s instanceof SliderSetting?38:28;int ch=47+sh;
+   for(Module m:ModuleManager.all())if(m.category()==tab&&matchesSearch(m)){int sh=0;for(Setting<?> s:m.settings())sh+=s instanceof ColorSetting?58:s instanceof SliderSetting?38:s instanceof StringSetting?36:28;int ch=47+sh;
     if(mx>=left&&mx<=x+w-16&&my>=yy&&my<=yy+ch){
      if(binding==m){binding=null;return true;}
      if(mx>x+w-78&&my<yy+40){m.toggle();ConfigManager.save();return true;}
@@ -151,6 +155,7 @@ public final class ClickGuiScreen extends Screen {
     }yy+=ch+9;
    }
   }
+  if(nameProtectField!=null&&nameProtectField.isVisible()&&nameProtectField.isMouseOver(click.x(),click.y()))return super.mouseClicked(click,dbl);
   if(click.button()==0&&mx>=left&&mx<=x+w-16&&my>=top&&my<=bottom){scrollDragging=true;scrollDragY=my;scrollDragStart=scroll;return true;}
   return super.mouseClicked(click,dbl);
  }

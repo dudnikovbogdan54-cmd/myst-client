@@ -1,6 +1,8 @@
 package dev.myst.client.mixin;
 
 import dev.myst.client.StreamerConfig;
+import dev.myst.client.NameProtect;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.PlayerListEntry;
 import net.minecraft.text.Text;
 import org.spongepowered.asm.mixin.Mixin;
@@ -15,6 +17,8 @@ public abstract class PlayerListEntryMixin {
         PlayerListEntry self = (PlayerListEntry)(Object)this;
         String original = self.getProfile().name();
         String replacement = StreamerConfig.replace(original);
+        var player = MinecraftClient.getInstance().player;
+        if (player != null && player.getUuid().equals(self.getProfile().id())) replacement = NameProtect.apply(original);
         if (!replacement.equals(original)) cir.setReturnValue(Text.literal(replacement));
     }
 }
