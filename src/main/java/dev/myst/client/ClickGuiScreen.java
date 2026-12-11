@@ -155,6 +155,7 @@ public final class ClickGuiScreen extends Screen {
     }yy+=ch+9;
    }
   }
+  if(nameProtectField!=null&&nameProtectField.isVisible()&&nameProtectField.isMouseOver(click.x(),click.y()))return super.mouseClicked(click,dbl);
   if(click.button()==0&&mx>=left&&mx<=x+w-16&&my>=top&&my<=bottom){scrollDragging=true;scrollDragY=my;scrollDragStart=scroll;return true;}
   return super.mouseClicked(click,dbl);
  }

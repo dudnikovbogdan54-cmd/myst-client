@@ -13,7 +13,7 @@ public final class ModuleManager{
   add("Watermark","Информация о клиенте",Category.HUD,true,0,null);
   add("Info HUD","XYZ, скорость и направление",Category.HUD,true,0,null);
   add("Target HUD","Плавная панель цели",Category.HUD,true,0,null);
-  Module protect=addModule("NameProtect","Замена собственного ника в интерфейсе",Category.SETTINGS,true,0,null);protect.add(new BooleanSetting("Enabled",true));protect.add(new StringSetting("Replacement","Alox Visuals",48));
+  Module protect=addModule("NameProtect","Замена собственного ника в интерфейсе",Category.SETTINGS,true,0,null);protect.add(new StringSetting("Replacement","Alox Visuals",48));
   add("ArrayList","Список активных модулей",Category.HUD,true,0,null);
   add("Notifications","Уведомления о событиях клиента",Category.HUD,true,0,null);
   find("Custom Crosshair").add(new ColorSetting("Color",CustomCrosshair.getColor()));find("Custom Crosshair").add(new SliderSetting("Size",5,1,16,1));
