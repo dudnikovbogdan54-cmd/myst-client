@@ -75,7 +75,7 @@ public final class ClickGuiScreen extends Screen {
      c.drawText(textRenderer,setting.name(),left+13,row+5,WHITE,false);
      String val=mode.get();int tw=textRenderer.getWidth(val);
      Render2D.drawRoundedRect(c,contentRight-18-tw-20,row,tw+18,21,7,0xFF302B3B);
-     c.drawText(textRenderer,val,left+w-171-tw,row+6,ACCENT,false);
+     c.drawText(textRenderer,val,contentRight-9-tw,row+6,ACCENT,false);
      controls.add(new Control(setting,"mode",left+10,row,contentWidth-23,22));row+=28;
     }else if(setting instanceof SliderSetting slider){
      c.drawText(textRenderer,setting.name(),left+13,row+2,WHITE,false);
