@@ -17,8 +17,8 @@ public final class HudManager {
  public static void initialize(){if(ready)return;ready=true;HudRenderCallback.EVENT.register((ctx,tick)->render(ctx));}
  private static int[] pos(String id,int x,int y){return ConfigManager.HUD.computeIfAbsent(id,k->new int[]{x,y});}
  private static float scale(String id){return MathUtil.clamp(ConfigManager.HUD_SCALE.getOrDefault(id,1f),.5f,2.5f);}
- private static void begin(DrawContext c,int[] p,float s){c.getMatrices().push();c.getMatrices().translate(p[0],p[1],0);c.getMatrices().scale(s,s,1);}
- private static void end(DrawContext c){c.getMatrices().pop();}
+ private static void begin(DrawContext c,int[] p,float s){c.getMatrices().pushMatrix();c.getMatrices().translate(p[0],p[1]);c.getMatrices().scale(s,s);}
+ private static void end(DrawContext c){c.getMatrices().popMatrix();}
  public static void render(DrawContext c){
   MinecraftClient mc=MinecraftClient.getInstance();if(mc.player==null||mc.world==null||mc.options.hudHidden)return;
   if(ModuleManager.enabled("Watermark")){int[] p=pos("watermark",8,8);float z=scale("watermark");String s="ALOX VISUALS  •  "+NameProtect.apply(mc.player.getName().getString())+"  •  "+mc.getCurrentFps()+" FPS  •  "+ping(mc)+" ms";int w=mc.textRenderer.getWidth(s)+18;begin(c,p,z);Render2D.drawShadow(c,0,0,w,22,11,0x99000000,4,4);Render2D.drawRoundedRect(c,0,0,w,22,11,0xEB111217);Render2D.drawRoundedRect(c,8,18,w-16,2,1,MathUtil.gradient((System.currentTimeMillis()%4000)/4000f,0xFF9B68FF,0xFF4EDCF2));c.drawText(mc.textRenderer,s,9,7,0xFFF4F1FF,false);end(c);}
