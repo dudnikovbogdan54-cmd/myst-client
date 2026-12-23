@@ -31,7 +31,7 @@ public final class ClickGuiScreen extends Screen {
  private int scrollDragStart;
 
  private final List<Control> controls=new ArrayList<>();
- private static final int BG=0xF00D101A,CARD=0xFF171D2B,WHITE=0xFFF4F6FF,MUTED=0xFF929BB2,ACCENT=0xFF9B78FF,ACCENT_BLUE=0xFF579BFF;
+ private static final int BG=0xF0081420,CARD=0xFF102536,WHITE=0xFFF1FAFF,MUTED=0xFF91B5C8,ACCENT=0xFF19C8D8,ACCENT_BLUE=0xFF2878D8;
  private record Control(Setting<?> setting,String kind,int x,int y,int w,int h){}
  public ClickGuiScreen(){super(Text.literal("Alox Visuals"));}
  @Override protected void init(){w=Math.min(620,Math.max(260,width-16));h=Math.min(390,Math.max(220,height-16));x=(width-w)/2;y=(height-h)/2;sidebarWidth=width<520?108:146;searchField=new SafeTextField(textRenderer,0,0,Math.max(72,w-sidebarWidth-34),22,Text.literal("Search modules"));searchField.setMaxLength(48);searchField.setPlaceholder(Text.literal("Поиск модулей..."));searchField.setText(searchQuery);searchField.setDrawsBackground(false);searchField.setTextShadow(false);searchField.setChangedListener(value->{searchQuery=value;scroll=0;smooth=0;});addDrawableChild(searchField);nameProtectField=new SafeTextField(textRenderer,0,0,120,20,Text.literal("Alox Visuals"));nameProtectField.setMaxLength(48);nameProtectField.setPlaceholder(Text.literal("Alox Visuals"));nameProtectField.setDrawsBackground(true);nameProtectField.setVisible(false);nameProtectField.setChangedListener(value->{Module m=ModuleManager.find("NameProtect");if(m!=null)for(Setting<?> st:m.settings())if(st instanceof StringSetting ss){ss.set(value);ConfigManager.save();}});addDrawableChild(nameProtectField);positionSearchField();}
@@ -41,18 +41,18 @@ public final class ClickGuiScreen extends Screen {
   c.fill(0,0,width,height,0x77000000);
   Render2D.drawShadow(c,x,y,w,h,15,0xAA000000,7,6);
   Render2D.drawRoundedRect(c,x,y,w,h,15,BG);
-  Render2D.drawRoundedOutline(c,x,y,w,h,15,1,0xFF383744);
+  Render2D.drawRoundedOutline(c,x,y,w,h,15,1,0xFF24536B);
   Render2D.drawRoundedRect(c,x+14,y+14,36,36,10,ACCENT);
   Render2D.drawRoundedRect(c,x+14,y+47,36,2,1,ACCENT_BLUE);
   c.drawText(textRenderer,"A",x+27,y+27,WHITE,false);
   c.drawText(textRenderer,"ALOX VISUALS",x+60,y+16,WHITE,false);
   c.drawText(textRenderer,"MOBILE VISUAL CLIENT",x+60,y+29,MUTED,false);
   Category[] tabs={Category.VISUALS,Category.WORLD,Category.HUD,Category.MARKS,Category.SETTINGS};
-  for(int i=0;i<tabs.length;i++){int yy=y+66+i*38;boolean a=tab==tabs[i];if(a)Render2D.drawRoundedRect(c,x+14,yy,sidebarWidth-28,31,8,0xFF242A3B);if(a)Render2D.drawRoundedRect(c,x+14,yy+5,3,21,2,MathUtil.gradient((System.currentTimeMillis()%5000)/5000f,ACCENT,ACCENT_BLUE));c.drawText(textRenderer,tabs[i].label(),x+27,yy+11,a?WHITE:MUTED,false);}
+  for(int i=0;i<tabs.length;i++){int yy=y+66+i*38;boolean a=tab==tabs[i];if(a)Render2D.drawRoundedRect(c,x+14,yy,sidebarWidth-28,31,8,0xFF15364A);if(a)Render2D.drawRoundedRect(c,x+14,yy+5,3,21,2,MathUtil.gradient((System.currentTimeMillis()%5000)/5000f,ACCENT,ACCENT_BLUE));c.drawText(textRenderer,tabs[i].label(),x+27,yy+11,a?WHITE:MUTED,false);}
   int left=x+sidebarWidth,top=y+66,bottom=y+h-18;
   int contentRight=x+w-16,contentWidth=contentRight-left;
-  Render2D.drawRoundedRect(c,left,y+38,contentWidth,23,8,0xFF202638);
-  Render2D.drawRoundedOutline(c,left,y+38,contentWidth,23,8,1,0xFF35415B);
+  Render2D.drawRoundedRect(c,left,y+38,contentWidth,23,8,0xFF102D40);
+  Render2D.drawRoundedOutline(c,left,y+38,contentWidth,23,8,1,0xFF24536B);
   c.drawText(textRenderer,tab.label().toUpperCase(Locale.ROOT),left,y+25,WHITE,false);
   c.enableScissor(left,top,x+w-16,bottom);
   controls.clear();if(nameProtectField!=null)nameProtectField.setVisible(false);
@@ -75,7 +75,7 @@ public final class ClickGuiScreen extends Screen {
     }else if(setting instanceof ModeSetting mode){
      c.drawText(textRenderer,setting.name(),left+13,row+5,WHITE,false);
      String val=mode.get();int tw=textRenderer.getWidth(val);
-     Render2D.drawRoundedRect(c,contentRight-18-tw-20,row,tw+18,21,7,0xFF302B3B);
+     Render2D.drawRoundedRect(c,contentRight-18-tw-20,row,tw+18,21,7,0xFF17465A);
      c.drawText(textRenderer,val,contentRight-9-tw,row+6,ACCENT,false);
      controls.add(new Control(setting,"mode",left+10,row,contentWidth-23,22));row+=28;
     }else if(setting instanceof StringSetting string){
@@ -85,7 +85,7 @@ public final class ClickGuiScreen extends Screen {
      c.drawText(textRenderer,setting.name(),left+13,row+2,WHITE,false);
      String val=String.format(Locale.ROOT,"%.2f",slider.get());c.drawText(textRenderer,val,contentRight-18-textRenderer.getWidth(val),row+2,0xFFD6D0E2,false);
      int sx=left+13,sw=contentWidth-40,sy=row+21;
-     Render2D.drawRoundedRect(c,sx,sy,sw,5,3,0xFF383442);
+     Render2D.drawRoundedRect(c,sx,sy,sw,5,3,0xFF21465A);
      float f=(float)((slider.get()-slider.min())/(slider.max()-slider.min()));
      Render2D.drawRoundedRect(c,sx,sy,Math.max(3,(int)(sw*f)),5,3,ACCENT);
      Render2D.drawRoundedRect(c,sx+(int)(sw*f)-5,sy-3,10,11,5,0xFFF6F1FF);
@@ -99,7 +99,7 @@ public final class ClickGuiScreen extends Screen {
      for(int i=0;i<24;i++){int col=Color.HSBtoRGB(i/24f,1,1)|0xFF000000;int sx=hx+i*hw/24;Render2D.drawRoundedRect(c,sx,hy,Math.max(2,hw/24+1),7,3,col);}
      float[] hsb=Color.RGBtoHSB((selected>>16)&255,(selected>>8)&255,selected&255,null);
      int hxPos=hx+(int)(hsb[0]*hw);Render2D.drawRoundedOutline(c,hxPos-3,hy-2,6,11,3,1,0xFFFFFFFF);
-     int ay=hy+13;Render2D.drawRoundedRect(c,hx,ay,hw,6,3,0xFF484650);
+     int ay=hy+13;Render2D.drawRoundedRect(c,hx,ay,hw,6,3,0xFF2A6277);
      Render2D.drawRoundedRect(c,hx,ay,(int)(hw*((selected>>>24)&255)/255f),6,3,selected|0xFF000000);
      controls.add(new Control(setting,"hue",hx,hy-7,hw,21));
      controls.add(new Control(setting,"alpha",hx,ay-7,hw,21));
@@ -113,7 +113,7 @@ public final class ClickGuiScreen extends Screen {
   scroll=Math.max(0,Math.min(scroll,maxScroll));
   c.disableScissor();
   smooth+=(scroll-smooth)*.28;
-  Render2D.drawRoundedRect(c,x+w-144,y+h-43,126,27,8,0xFF222A40);
+  Render2D.drawRoundedRect(c,x+w-144,y+h-43,126,27,8,0xFF12364B);
   c.drawText(textRenderer,"HUD EDITOR",x+w-129,y+h-33,WHITE,false);
   c.drawText(textRenderer,"RIGHT SHIFT • ESC",x+18,y+h-31,MUTED,false);
   super.render(c,mx,my,dt);
