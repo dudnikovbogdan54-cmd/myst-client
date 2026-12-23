@@ -55,3 +55,7 @@ The release JAR is written to build/libs/Alox-Visuals-<version>.jar. GitHub Acti
 ## Technical compatibility note
 
 The resource namespace, Fabric mod id, entrypoint package and mixin package remain legacy identifiers for this migration. They are implementation identifiers, not user-facing branding.
+
+## Current build request
+
+This commit refreshes the project documentation and triggers the existing GitHub Actions build pipeline. The CI artifact is the authoritative compiled JAR for this revision.
