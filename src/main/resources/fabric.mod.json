@@ -3,7 +3,7 @@
   "id": "mystclient",
   "version": "${version}",
   "name": "Alox Visuals",
-  "description": "Mobile-first visual client with a touch-friendly interface, violet-blue theme, HUD and client-side visual features.",
+  "description": "Mobile-first visual client with a touch-friendly interface, oceanic cyan-blue gradient theme, HUD and client-side visual features.",
   "authors": ["Aloxmyst_YT"],
   "icon": "assets/mystclient/icon.png",
   "contact": {
