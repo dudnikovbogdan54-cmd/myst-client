@@ -70,6 +70,7 @@ public final class ClickGuiScreen extends Screen {
    c.drawText(textRenderer,labels[i],x+20,yy+11,active?WHITE:MUTED,false);
   }
   boolean compact=width<600;
+  if(searchField!=null)searchField.setVisible(!(compact&&selected!=null));
   int top=y+65,bottom=y+h-48;
   controls.clear();
   if(stringField!=null)stringField.setVisible(false);
